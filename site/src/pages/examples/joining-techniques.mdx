@@ -38,7 +38,7 @@ An INNER JOIN returns only rows where there's a match in BOTH tables. Think of i
 
 ### Joining 1: Enrich town data with county information
 
-*Scenario: You want to see each town alongside when its county was established and the county's etymology. This requires combining data from both tables. Show town, population_2020_census, county, year_established, and etymology (state isn't selected here).*
+*Scenario: You want to see each town alongside when its county was established and the county's etymology. This requires combining data from both tables. Show town, population_2020_census, county, year_established, and etymology (state isn't selected here). Sort by population_2020_census, largest first.*
 
 <SqlExercise
   id="example44"
@@ -59,7 +59,7 @@ Notice the join condition: `pnw_towns.primary_county_id` is a *foreign key* poin
 
 ### Joining 2: Find which towns are county seats
 
-*Scenario: County seats often have special administrative importance. Join to identify them. Show each seat's town and state, its population as town_pop, its county, and the county's population as county_pop.*
+*Scenario: County seats often have special administrative importance. Join to identify them. Show each seat's town and state, its population as town_pop, its county, and the county's population as county_pop. Sort by town_pop, largest first.*
 
 <SqlExercise
   id="example44b"
@@ -78,7 +78,7 @@ Notice the join condition: `pnw_towns.primary_county_id` is a *foreign key* poin
 
 ### Joining 3: Compare town population to county population
 
-*Scenario: What percentage of each county's population lives in each town? Show town, its population as town_pop, the county, its population as county_pop, and the percentage (1 decimal) as pct_of_county.*
+*Scenario: What percentage of each county's population lives in each town? Show town, its population as town_pop, the county, its population as county_pop, and the percentage (1 decimal) as pct_of_county. Sort by pct_of_county, highest first.*
 
 <SqlExercise
   id="example44c"
@@ -107,7 +107,7 @@ One thing to watch: if the right table has more than one row for a key, a matche
 
 ### Joining 4: List all counties with their county seat populations (if available)
 
-*Scenario: Some county seats might not be in our towns database. LEFT JOIN ensures all counties appear. Show county, state, county_seat, and the seat's population as seat_population.*
+*Scenario: Some county seats might not be in our towns database. LEFT JOIN ensures all counties appear. Show county, state, county_seat, and the seat's population as seat_population. List counties with no seat_population first, then sort alphabetically by county.*
 
 <SqlExercise
   id="example45"
@@ -126,7 +126,7 @@ One thing to watch: if the right table has more than one row for a key, a matche
 
 ### Joining 5: Flag whether each town is a county seat
 
-*Scenario: Add a column indicating county seat status for every town. Show town, state, population_2020_census, an is_county_seat flag of 'Yes' or 'No', and the county served as seat_of_county.*
+*Scenario: Add a column indicating county seat status for every town. Show town, state, population_2020_census, an is_county_seat flag of 'Yes' or 'No', and the county served as seat_of_county. List county seats first, then sort by population_2020_census, largest first.*
 
 <SqlExercise
   id="example45b"
@@ -154,7 +154,7 @@ An anti-join finds rows in one table that have NO match in another table. It's i
 
 ### Joining 6: Find county seats not in our towns database
 
-*Scenario: Data quality check - which county seats are missing from our towns table? List each affected county with its state and county_seat.*
+*Scenario: Data quality check - which county seats are missing from our towns table? List each affected county with its state and county_seat. Sort by state, then alphabetically by county.*
 
 <SqlExercise
   id="example47"
@@ -172,7 +172,7 @@ An anti-join finds rows in one table that have NO match in another table. It's i
 
 ### Joining 7: Find large towns that are NOT county seats
 
-*Scenario: Identify major population centers that lack county seat status. Show town, state, population_2020_census, and primary_county.*
+*Scenario: Identify towns with more than 25,000 people that are not county seats. Show town, state, population_2020_census, and primary_county. Sort by population_2020_census, largest first.*
 
 <SqlExercise
   id="example47b"
@@ -192,7 +192,7 @@ An anti-join finds rows in one table that have NO match in another table. It's i
 
 ### Joining 8: Find counties with no towns in our database
 
-*Scenario: Which counties have zero incorporated towns listed? This might indicate missing data. Show each such county with its state, population_2022, and county_seat.*
+*Scenario: Which counties have zero incorporated towns listed? This might indicate missing data. Show each such county with its state, population_2022, and county_seat. Sort by population_2022, largest first.*
 
 <SqlExercise
   id="example47c"

@@ -61,7 +61,7 @@ FROM flights;
 
 27. Calculate the average speed of flights grouped by origin and destination and order by the fastest average speed. Show `origin`, `dest`, and the average speed as `avg_speed`.
 
-    To calculate the average speed, use the `distance` and `air_time` columns. Remember to convert `air_time` from minutes to hours for speed in miles per hour.
+    To calculate the average speed, use the `distance` and `air_time` columns. Remember to convert `air_time` from minutes to hours for speed in miles per hour. Compute each flight's own speed first, then average those speeds for each route (not total distance divided by total time).
 
 <SqlExercise
   id="query29"

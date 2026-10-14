@@ -12,7 +12,9 @@ import SchemaReference from "../../components/SchemaReference.astro";
 
 ## Filtering rows/records
 
-9. Select Boeing Planes' Tail Numbers and Models
+**Capitalization matters when you match text with `=`.** The flights database stores manufacturers in capitals (`'BOEING'`), airport codes in capitals (`'SEA'`), and time zones as written (`'America/New_York'`); `manufacturer = 'Boeing'` returns no rows. Type the value exactly as the data has it. `LIKE` is the exception in SQLite: it ignores capitalization for plain letters.
+
+9. Select the tail numbers (`tailnum`) and models (`model`) of Boeing planes from the `planes` table. The manufacturer is stored in capitals as 'BOEING'.
 
 <SqlExercise
   id="query11"

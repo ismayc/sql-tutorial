@@ -66,7 +66,7 @@ With more than one column in `ORDER BY`, the second column only matters where th
 
 ### Sorting 4: Sort counties by age (oldest first)
 
-*Scenario: Historical timeline of county formation. Show each county with its state, year_established, and etymology.*
+*Scenario: Historical timeline of county formation, breaking ties in year_established alphabetically by county. Show each county with its state, year_established, and etymology.*
 
 <SqlExercise
   id="example37b"
@@ -98,7 +98,7 @@ GROUP BY collapses rows into groups for aggregate calculations. This is one of S
 
 ### Grouping 2: Compare states by average county population
 
-*Scenario: Which state has larger counties on average? For each state, show the count of counties as num_counties, the average county population (rounded to a whole number) as avg_county_pop, and the summed population as total_state_pop.*
+*Scenario: Which state has larger counties on average? For each state, show the count of counties as num_counties, the average county population (rounded to a whole number) as avg_county_pop, and the summed population as total_state_pop. Sort by avg_county_pop, largest first.*
 
 <SqlExercise
   id="example39"
@@ -115,7 +115,7 @@ GROUP BY collapses rows into groups for aggregate calculations. This is one of S
 
 ### Grouping 3: Which counties have the most towns?
 
-*Scenario: Identify counties with many incorporated municipalities. For each primary_county and state, report the town count as num_towns and the combined town population as total_pop.*
+*Scenario: Identify counties with many incorporated municipalities. For each primary_county and state, report the town count as num_towns and the combined town population as total_pop. Sort by num_towns, most first.*
 
 <SqlExercise
   id="example39b"
@@ -132,7 +132,7 @@ GROUP BY collapses rows into groups for aggregate calculations. This is one of S
 
 ### Grouping 4: Filter groups with HAVING
 
-*Scenario: Find only counties with 10 or more towns. HAVING filters after grouping (WHERE filters before). Show each primary_county and state with its town count as num_towns.*
+*Scenario: Find only counties with 10 or more towns. HAVING filters after grouping (WHERE filters before). Show each primary_county and state with its town count as num_towns. Sort by num_towns, most first.*
 
 **First, let's see why WHERE doesn't work here:**
 
@@ -162,7 +162,7 @@ HAVING COUNT(*) >= 10
 
 ### Grouping 5: Population growth by county
 
-*Scenario: Which counties saw the most population growth in their towns from 2010 to 2020? For each primary_county and state, report summed town populations as pop_2010 and pop_2020, plus the difference as growth.*
+*Scenario: Which counties saw the most population growth in their towns from 2010 to 2020? For each primary_county and state, report summed town populations as pop_2010 and pop_2020, plus the difference as growth. Sort by growth, largest first.*
 
 <SqlExercise
   id="example40c"

@@ -46,7 +46,7 @@ These examples go one step past a first session. Each one needs an idea the main
 
 ### Going Further 3: Find the actual earliest and newest counties
 
-*Scenario: Get the county names, not just the years. Show each county with its state and year_established.*
+*Scenario: Get the county names, not just the years. Show each county with its state and year_established. Sort by year_established, oldest first, breaking ties alphabetically by county.*
 
 <SqlExercise
   id="example33"
@@ -55,7 +55,7 @@ These examples go one step past a first session. Each one needs an idea the main
   FROM pnw_counties
  WHERE year_established = (SELECT MIN(year_established) FROM pnw_counties)
     OR year_established = (SELECT MAX(year_established) FROM pnw_counties)
- ORDER BY year_established;`}
+ ORDER BY year_established, county;`}
   requireOrdering
 />
 
@@ -67,7 +67,7 @@ Real-world queries often combine joins with filtering, grouping, and transformat
 
 ### Going Further 4: Count towns per county (including counties with zero towns)
 
-*Scenario: Some small counties might have no incorporated towns in our database. LEFT JOIN preserves them. Show county, state, the county's population as county_pop, the town count as num_towns, and the summed town population as total_town_pop (0 when a county has no towns).*
+*Scenario: Some small counties might have no incorporated towns in our database. LEFT JOIN preserves them. Show county, state, the county's population as county_pop, the town count as num_towns, and the summed town population as total_town_pop (0 when a county has no towns). Sort by num_towns, most first.*
 
 <SqlExercise
   id="example45c"
@@ -87,7 +87,7 @@ Real-world queries often combine joins with filtering, grouping, and transformat
 
 ### Going Further 5: Comprehensive county analysis
 
-*Scenario: Create a county dashboard showing each county and state with its year_established, an era of 'Pioneer' (established before 1860), 'Settlement' (before 1900), or 'Modern', the county's population as county_pop, the town count as num_towns, the summed town population as urban_pop, and the population of each county's largest town as largest_town_pop.*
+*Scenario: Create a county dashboard showing each county and state with its year_established, an era of 'Pioneer' (established before 1860), 'Settlement' (before 1900), or 'Modern', the county's population as county_pop, the town count as num_towns, the summed town population as urban_pop, and the population of each county's largest town as largest_town_pop. Include every county, even the two with no towns in our database: for them num_towns is 0, urban_pop is 0, and largest_town_pop is NULL. Sort by county_pop, largest first.*
 
 <SqlExercise
   id="example48"

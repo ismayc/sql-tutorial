@@ -17,6 +17,8 @@ import { betweenInAct, likeAct, nullAct } from "../../lib/scrolly-diagrams-more.
 
 The WHERE clause is your primary tool for finding specific records. Think of it as asking questions of your data.
 
+**Capitalization matters when you match text with `=`.** `state = 'Oregon'` finds the Oregon towns; `state = 'oregon'` and `state = 'OREGON'` find none, because the table stores the value as `Oregon`. Type the text exactly as it appears in the data, or wrap both sides in `UPPER()` or `LOWER()` when you are not sure how it was entered.
+
 ### Filtering 1: Which towns qualify as "cities" (population over 50,000)?
 
 *Scenario: You're researching urban development and need to identify the larger municipalities. Show each town with its state and population_2020_census, largest first.*
@@ -48,7 +50,7 @@ The WHERE clause is your primary tool for finding specific records. Think of it 
 
 ### Filtering 3: Find either large cities OR any Oregon town
 
-*Scenario: A regional initiative includes all Oregon towns plus major cities from Washington. The OR operator creates a union of conditions. Show town, state, and population_2020_census.*
+*Scenario: A regional initiative includes every Oregon town plus any town with more than 100,000 people, which brings in Washington's major cities. The OR operator creates a union of conditions. Show town, state, and population_2020_census. Sort by state, then by population_2020_census from largest to smallest within each state.*
 
 <SqlExercise
   id="example14"
@@ -63,7 +65,7 @@ The WHERE clause is your primary tool for finding specific records. Think of it 
 
 ### Filtering 4: Find historically significant, populous counties
 
-*Scenario: A heritage tourism initiative targets counties established before 1860 that now have substantial populations (over 50,000). Show each county with its state, year_established, and population_2022.*
+*Scenario: A heritage tourism initiative targets counties established before 1860 that now have substantial populations (over 50,000). Show each county with its state, year_established, and population_2022. Sort by year_established, oldest first, breaking ties alphabetically by county.*
 
 <SqlExercise
   id="example15"
@@ -72,7 +74,7 @@ The WHERE clause is your primary tool for finding specific records. Think of it 
   FROM pnw_counties
  WHERE year_established < 1860
    AND population_2022 > 50000
- ORDER BY year_established;`}
+ ORDER BY year_established, county;`}
   requireOrdering
 />
 
@@ -82,7 +84,7 @@ The next example uses `BETWEEN`, and Filtering 11 uses `IN`. Both are shorthand 
 
 ### Filtering 5: Find mid-sized towns (population between 10,000 and 50,000)
 
-*Scenario: A "Main Street" revitalization program targets mid-sized towns. BETWEEN provides a clean way to specify ranges. Show town, state, and population_2020_census.*
+*Scenario: A "Main Street" revitalization program targets mid-sized towns. BETWEEN provides a clean way to specify ranges. Show town, state, and population_2020_census. Sort by population_2020_census, largest first.*
 
 <SqlExercise
   id="example16"
@@ -96,7 +98,7 @@ The next example uses `BETWEEN`, and Filtering 11 uses `IN`. Both are shorthand 
 
 ### Filtering 6: Find compact towns (small land area)
 
-*Scenario: Urban planners studying density want towns under 2 square miles. Show each town with its state, land_area_sq_mi, and population_2020_census.*
+*Scenario: Urban planners studying density want towns under 2 square miles. Show each town with its state, land_area_sq_mi, and population_2020_census. Sort by land_area_sq_mi, smallest first.*
 
 <SqlExercise
   id="example17"
@@ -114,7 +116,7 @@ Before the exercise, it is worth seeing exactly what those parentheses change. `
 
 ### Filtering 7: Complex criteria with parentheses
 
-*Scenario: Find either (a) old Washington counties established before 1860, or (b) any Oregon county with population over 200,000. Parentheses control the logic. Show county, state, year_established, and population_2022.*
+*Scenario: Find either (a) old Washington counties established before 1860, or (b) any Oregon county with population over 200,000. Parentheses control the logic. Show county, state, year_established, and population_2022. Sort by state, then by population_2022 from largest to smallest within each state.*
 
 <SqlExercise
   id="example19"
@@ -130,6 +132,8 @@ Before the exercise, it is worth seeing exactly what those parentheses change. `
 ## Filtering text
 
 Pattern matching with LIKE lets you search for partial text matches using wildcards: `%` matches any sequence of characters, `_` matches exactly one character.
+
+Unlike `=`, `LIKE` ignores capitalization for plain letters in SQLite, so `town LIKE '%port%'` matches Portland and Port Angeles alike. That is a SQLite convenience: PostgreSQL's `LIKE` is case-sensitive, so `UPPER()` or `LOWER()` is the portable habit there too.
 
 Scroll to see which letters of each name a pattern accounts for.
 
@@ -161,7 +165,7 @@ Scroll to see which letters of each name a pattern accounts for.
 
 ### Filtering 10: Find towns with "Port" in their name
 
-*Scenario: Identify coastal or river port towns for a maritime commerce study. Show town, state, and population_2020_census.*
+*Scenario: Identify coastal or river port towns for a maritime commerce study. Show town, state, and population_2020_census. Sort by population_2020_census, largest first.*
 
 <SqlExercise
   id="example22"
@@ -194,7 +198,7 @@ The last two examples filter on missing values. `NULL` does not behave like othe
 
 ### Filtering 12: Find towns that span multiple counties
 
-*Scenario: Administrative complexity - which towns cross county boundaries? Show each town with its state, primary_county, secondary_county, and tertiary_county.*
+*Scenario: Administrative complexity - which towns cross county boundaries? Show each town with its state, primary_county, secondary_county, and tertiary_county. Sort alphabetically by town.*
 
 <SqlExercise
   id="example25"
@@ -208,7 +212,7 @@ The last two examples filter on missing values. `NULL` does not behave like othe
 
 ### Filtering 13: Find towns entirely within one county
 
-*Scenario: The opposite query - towns that don't span county lines. Show each town with its state and primary_county, sorted by population even though population itself isn't selected.*
+*Scenario: The opposite query - towns that don't span county lines. Show each town with its state and primary_county, sorted by population, largest first, even though population itself isn't selected.*
 
 <SqlExercise
   id="example26"

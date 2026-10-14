@@ -183,7 +183,7 @@
         {
           "id": "example15",
           "title": "Filtering 4: Find historically significant, populous counties",
-          "solution": "SELECT county, state, year_established, population_2022\n  FROM pnw_counties\n WHERE year_established < 1860\n   AND population_2022 > 50000\n ORDER BY year_established;",
+          "solution": "SELECT county, state, year_established, population_2022\n  FROM pnw_counties\n WHERE year_established < 1860\n   AND population_2022 > 50000\n ORDER BY year_established, county;",
           "db": "pnw_database.sqlite",
           "requireOrdering": true,
           "hasSolution": true
@@ -498,7 +498,7 @@
         {
           "id": "example43b",
           "title": "Transforming 5: Flag counties by era of establishment",
-          "solution": "SELECT county,\n       state,\n       year_established,\n       CASE \n           WHEN year_established < 1850 THEN 'Pioneer Era'\n           WHEN year_established < 1890 THEN 'Settlement Era'\n           WHEN year_established < 1920 THEN 'Progressive Era'\n           ELSE 'Modern Era'\n       END AS historical_era\n  FROM pnw_counties\n ORDER BY year_established;",
+          "solution": "SELECT county,\n       state,\n       year_established,\n       CASE \n           WHEN year_established < 1850 THEN 'Pioneer Era'\n           WHEN year_established < 1890 THEN 'Settlement Era'\n           WHEN year_established < 1920 THEN 'Progressive Era'\n           ELSE 'Modern Era'\n       END AS historical_era\n  FROM pnw_counties\n ORDER BY year_established, county;",
           "db": "pnw_database.sqlite",
           "requireOrdering": true,
           "hasSolution": true
@@ -634,7 +634,7 @@
         {
           "id": "example33",
           "title": "Going Further 3: Find the actual earliest and newest counties",
-          "solution": "SELECT county, state, year_established\n  FROM pnw_counties\n WHERE year_established = (SELECT MIN(year_established) FROM pnw_counties)\n    OR year_established = (SELECT MAX(year_established) FROM pnw_counties)\n ORDER BY year_established;",
+          "solution": "SELECT county, state, year_established\n  FROM pnw_counties\n WHERE year_established = (SELECT MIN(year_established) FROM pnw_counties)\n    OR year_established = (SELECT MAX(year_established) FROM pnw_counties)\n ORDER BY year_established, county;",
           "db": "pnw_database.sqlite",
           "requireOrdering": true,
           "hasSolution": true
@@ -710,7 +710,7 @@
         },
         {
           "id": "query4",
-          "title": "Select and alias specific columns from the airports table",
+          "title": "From the `airports` table, select `faa` as `code`, `name` as `airport_name`, and `alt` as `altitude`",
           "solution": "-- SOLUTION: Here is how you can select and alias the FAA code, name, and altitude from the airports table:\nSELECT faa AS code, name AS airport_name, alt AS altitude\nFROM airports;",
           "db": "pnw_flights_database.sqlite",
           "requireOrdering": false,
@@ -777,7 +777,7 @@
       "exercises": [
         {
           "id": "query11",
-          "title": "Select Boeing Planes' Tail Numbers and Models",
+          "title": "Select the tail numbers (`tailnum`) and models (`model`) of Boeing planes from the `planes` table. The manufacturer is stored in capitals as 'BOEING'.",
           "solution": "-- SOLUTION: This query selects tail numbers and models of planes manufactured by Boeing.\nSELECT tailnum, model \nFROM planes \nWHERE manufacturer = 'BOEING';",
           "db": "pnw_flights_database.sqlite",
           "requireOrdering": false,
