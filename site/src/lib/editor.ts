@@ -125,11 +125,13 @@ export function createEditor({ parent, initialValue = "", dbFile, onChange, onSu
               return true;
             },
           },
-          // Tab accepts an open suggestion (completionKeymap binds only
-          // Enter); with no suggestion open it falls through to indentWithTab.
+          // Tab accepts an open suggestion; with no suggestion open it falls
+          // through to indentWithTab. Enter never accepts: completionKeymap
+          // binds it, so ending a line after a one-letter alias (`AS c`)
+          // replaced the alias with the top suggestion. Enter is a newline.
           { key: "Tab", run: acceptCompletion },
           ...closeBracketsKeymap,
-          ...completionKeymap,
+          ...completionKeymap.filter((b) => b.key !== "Enter"),
           ...defaultKeymap,
           ...historyKeymap,
           indentWithTab,
